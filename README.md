@@ -2,11 +2,13 @@
 
 A [VitoDeploy](https://vitodeploy.com) plugin that adds a **Laravel Rust** runtime to Vito's Applications, so you can deploy [Laravel Rust](https://laravel.com/rust/docs/installation) apps the way you deploy Laravel PHP apps.
 
+> **You only need this on Vito 4.3.** Vito 4.4.0 and later have a Laravel Rust runtime of their own. On those versions this plugin does nothing, so you can uninstall it.
+
 Vito 4.3 already ships a generic Rust runtime, but a Laravel Rust app needs a few things it doesn't do: build the Vite assets with Node, start the binary on the port Vito assigns, run migrations, and seed an `APP_KEY`. This plugin handles those.
 
 ## Requirements
 
-- VitoDeploy **4.3.0** or later, with Applications enabled
+- VitoDeploy **4.3**, with Applications enabled
 - A Laravel Rust app (`laravel-rust` 0.1) in a Git repository, with `Cargo.lock` committed
 
 ## Install
