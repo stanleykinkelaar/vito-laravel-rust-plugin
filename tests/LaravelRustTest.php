@@ -6,6 +6,8 @@ use App\Models\Component;
 use App\Models\Environment;
 use App\Models\EnvironmentDomain;
 use App\Models\EnvironmentVariable;
+use App\Plugins\RegisterRuntimePreset;
+use App\RuntimePresets\LaravelRust as CoreLaravelRust;
 use App\Support\RepositoryFiles;
 use App\Tooling\NodeTooling;
 use App\Tooling\RustTooling;
@@ -15,8 +17,19 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
+// Registered by hand, because the plugin steps aside on Vito versions with their own Laravel Rust runtime.
 beforeEach(function () {
+    $this->runtimesBefore = config('component.runtimes', []);
+    RegisterRuntimePreset::make(LaravelRust::id())->handler(LaravelRust::class)->register();
+});
+
+test('the plugin leaves vito\'s own laravel rust runtime alone', function () {
+    config(['component.runtimes' => $this->runtimesBefore]);
+
     (new Plugin)->boot();
+
+    expect(config('component.runtimes.laravel-rust.handler'))
+        ->toBe(class_exists(CoreLaravelRust::class) ? CoreLaravelRust::class : LaravelRust::class);
 });
 
 function laravelRustFiles(array $files): RepositoryFiles
